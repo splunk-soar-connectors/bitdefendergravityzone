@@ -52,7 +52,12 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         # An html response, treat it like an error
@@ -77,7 +82,12 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
@@ -130,7 +140,9 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = self._base_url + endpoint
@@ -144,7 +156,12 @@ class BitdefenderGravityzoneConnector(BaseConnector):
                 **kwargs,
             )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -152,12 +169,20 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         # Add an action result object to self (BaseConnector) to represent the action for this param
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        payload = {"params": {}, "jsonrpc": "2.0", "method": "getQuarantineItemsList", "id": str(uuid.uuid1())}
+        payload = {
+            "params": {},
+            "jsonrpc": "2.0",
+            "method": "getQuarantineItemsList",
+            "id": str(uuid.uuid1()),
+        }
 
         self.save_progress("Connecting to endpoint")
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service="computers"), action_result, method="post", data=json.dumps(payload)
+            QUARANTINE_ENDPOINT.format(service="computers"),
+            action_result,
+            method="post",
+            data=json.dumps(payload),
         )
 
         if phantom.is_fail(ret_val):
@@ -191,7 +216,10 @@ class BitdefenderGravityzoneConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service=service_name), action_result, method="post", data=json.dumps(payload)
+            QUARANTINE_ENDPOINT.format(service=service_name),
+            action_result,
+            method="post",
+            data=json.dumps(payload),
         )
 
         if phantom.is_fail(ret_val):
@@ -230,7 +258,10 @@ class BitdefenderGravityzoneConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service="computers"), action_result, method="post", data=json.dumps(payload)
+            QUARANTINE_ENDPOINT.format(service="computers"),
+            action_result,
+            method="post",
+            data=json.dumps(payload),
         )
 
         if phantom.is_fail(ret_val):
@@ -254,7 +285,11 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         ews_url = param.get("ews_url", None)
 
         payload = {
-            "params": {"quarantineItemsIds": param["item_ids"].split(","), "username": param["username"], "password": param["password"]},
+            "params": {
+                "quarantineItemsIds": param["item_ids"].split(","),
+                "username": param["username"],
+                "password": param["password"],
+            },
             "jsonrpc": "2.0",
             "method": "createRestoreQuarantineExchangeItemTask",
             "id": str(uuid.uuid1()),
@@ -269,7 +304,10 @@ class BitdefenderGravityzoneConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service="exchange"), action_result, method="post", data=json.dumps(payload)
+            QUARANTINE_ENDPOINT.format(service="exchange"),
+            action_result,
+            method="post",
+            data=json.dumps(payload),
         )
 
         if phantom.is_fail(ret_val):
@@ -293,7 +331,12 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         page = param.get("page", None)
         per_page = param.get("per_page", None)
 
-        payload = {"params": {}, "jsonrpc": "2.0", "method": "getQuarantineItemsList", "id": str(uuid.uuid1())}
+        payload = {
+            "params": {},
+            "jsonrpc": "2.0",
+            "method": "getQuarantineItemsList",
+            "id": str(uuid.uuid1()),
+        }
 
         # Add optional fields to parameters
         if endpoint_id:
@@ -310,7 +353,10 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         while True:
             # make rest call with pagination
             ret_val, response = self._make_rest_call(
-                QUARANTINE_ENDPOINT.format(service=param["service_name"]), action_result, method="post", data=json.dumps(payload)
+                QUARANTINE_ENDPOINT.format(service=param["service_name"]),
+                action_result,
+                method="post",
+                data=json.dumps(payload),
             )
 
             if phantom.is_fail(ret_val):
