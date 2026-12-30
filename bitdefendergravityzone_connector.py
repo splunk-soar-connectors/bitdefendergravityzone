@@ -28,7 +28,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from bitdefendergravityzone_consts import *
+import bitdefendergravityzone_consts as consts
 
 
 class RetVal(tuple):
@@ -179,7 +179,7 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service="computers"),
+            consts.QUARANTINE_ENDPOINT.format(service="computers"),
             action_result,
             method="post",
             data=json.dumps(payload),
@@ -216,7 +216,7 @@ class BitdefenderGravityzoneConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service=service_name),
+            consts.QUARANTINE_ENDPOINT.format(service=service_name),
             action_result,
             method="post",
             data=json.dumps(payload),
@@ -226,12 +226,12 @@ class BitdefenderGravityzoneConnector(BaseConnector):
             self.save_progress(f"Error {action_result.get_message()}")
             return action_result.get_status()
 
-        self.save_progress(BDGZ_OK)
+        self.save_progress(consts.BDGZ_OK)
 
         action_result.add_data(response)
 
         if not self._validate_task_response(response):
-            return action_result.set_status(phantom.APP_ERROR, f"{BDGZ_ERR}")
+            return action_result.set_status(phantom.APP_ERROR, f"{consts.BDGZ_ERR}")
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -258,7 +258,7 @@ class BitdefenderGravityzoneConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service="computers"),
+            consts.QUARANTINE_ENDPOINT.format(service="computers"),
             action_result,
             method="post",
             data=json.dumps(payload),
@@ -268,12 +268,12 @@ class BitdefenderGravityzoneConnector(BaseConnector):
             self.save_progress(f"Error {action_result.get_message()}")
             return action_result.get_status()
 
-        self.save_progress(BDGZ_OK)
+        self.save_progress(consts.BDGZ_OK)
 
         action_result.add_data(response)
 
         if not self._validate_task_response(response):
-            return action_result.set_status(phantom.APP_ERROR, f"{BDGZ_ERR}")
+            return action_result.set_status(phantom.APP_ERROR, f"{consts.BDGZ_ERR}")
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -304,7 +304,7 @@ class BitdefenderGravityzoneConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            QUARANTINE_ENDPOINT.format(service="exchange"),
+            consts.QUARANTINE_ENDPOINT.format(service="exchange"),
             action_result,
             method="post",
             data=json.dumps(payload),
@@ -314,12 +314,12 @@ class BitdefenderGravityzoneConnector(BaseConnector):
             self.save_progress(f"Error {action_result.get_message()}")
             return action_result.get_status()
 
-        self.save_progress(BDGZ_OK)
+        self.save_progress(consts.BDGZ_OK)
 
         action_result.add_data(response)
 
         if not self._validate_task_response(response):
-            return action_result.set_status(phantom.APP_ERROR, f"{BDGZ_ERR}")
+            return action_result.set_status(phantom.APP_ERROR, f"{consts.BDGZ_ERR}")
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -353,7 +353,7 @@ class BitdefenderGravityzoneConnector(BaseConnector):
         while True:
             # make rest call with pagination
             ret_val, response = self._make_rest_call(
-                QUARANTINE_ENDPOINT.format(service=param["service_name"]),
+                consts.QUARANTINE_ENDPOINT.format(service=param["service_name"]),
                 action_result,
                 method="post",
                 data=json.dumps(payload),
@@ -375,7 +375,7 @@ class BitdefenderGravityzoneConnector(BaseConnector):
             payload["params"]["page"] = next_page
             self.save_progress(f"Next page: {next_page}")
 
-        self.save_progress(BDGZ_OK)
+        self.save_progress(consts.BDGZ_OK)
         # Add a dictionary that is made up of the most important values from data into the summary
         summary = action_result.update_summary({})
         summary["num_items"] = response["result"]["total"]
