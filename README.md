@@ -1,7 +1,7 @@
 # Bitdefender GravityZone
 
 Publisher: Splunk Community <br>
-Connector Version: 1.0.3 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: Bitdefender <br>
 Product Name: GravityZone <br>
 Minimum Product Version: 7.0.0
