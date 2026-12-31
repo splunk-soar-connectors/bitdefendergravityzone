@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 1.0.3 <br>
 Product Vendor: Bitdefender <br>
 Product Name: GravityZone <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 This app integrates with Bitdefender GravityZone to execute various containment, corrective and investigative actions
 

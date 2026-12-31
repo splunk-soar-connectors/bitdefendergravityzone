@@ -8,7 +8,7 @@
     "logo_dark": "bitdefendergravityzone_dark.svg",
     "product_name": "GravityZone",
     "fips_compliant": false,
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2022-2026 Splunk Inc.",
@@ -16,7 +16,7 @@
     "utctime_updated": "2026-07-21T05:00:16.965405Z",
     "package_name": "phantom_bitdefendergravityzone",
     "main_module": "bitdefendergravityzone_connector.py",
-    "min_phantom_version": "5.1.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "contributors": [
         {
